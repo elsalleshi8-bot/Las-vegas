@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAS VEGAS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a0d;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;border-bottom:1px solid #292d33}
+h1{letter-spacing:5px;margin:0}
+nav{display:flex;justify-content:center;gap:20px;padding:18px}
+main{padding:20px;max-width:700px;margin:auto}
+.card{background:#15191f;border:1px solid #303640;border-radius:13px;padding:20px;margin:14px 0}
+button{background:#fff;color:#080a0d;border:0;padding:12px 18px;border-radius:7px;font-weight:bold}
+input{padding:12px;border-radius:7px;border:1px solid #444;background:#0d1117;color:white;width:100%;margin:8px 0}
+.balance{font-size:26px;font-weight:bold}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{text-align:center;background:#171c23;padding:25px 8px;border-radius:12px;border:1px solid #303640}
+small{color:#9da4ad}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>LAS VEGAS</h1><small>PRIVATE VIRTUAL CASINO</small></header>
+<nav><button onclick="show('home')">HOME</button><button onclick="show('bonus')">BONUSES</button><button onclick="show('admin')">ADMIN</button></nav>
+<main>
+<section id="home">
+<div class="card">
+<h2>Welcome to LAS VEGAS</h2>
+<p>Virtual credits only</p>
+<div class="balance" id="balance">10,000</div>
+<small>YOUR CREDITS</small>
+</div>
+<h2>Games</h2>
+<div class="games">
+<div class="game">🎰<h3>7777 Sizzling</h3><button onclick="play()">PLAY</button></div>
+<div class="game">🎰<h3>Midnight Reels</h3><button onclick="play()">PLAY</button></div>
+<div class="game">🎰<h3>Royal Sevens</h3><button onclick="play()">PLAY</button></div>
+<div class="game">🎰<h3>Black Diamond</h3><button onclick="play()">PLAY</button></div>
+<div class="game">🎲<h3>Dice</h3><button onclick="play()">PLAY</button></div>
+<div class="game">🔵<h3>Plinko</h3><button onclick="play()">PLAY</button></div>
+</div>
+</section>
+<section id="bonus" class="hidden">
+<div class="card"><h2>Daily Bonuses</h2>
+<p>10 credits + 5 bonus</p><button onclick="claim(10,5)">CLAIM</button>
+<p>20 credits + 7 bonus</p><button onclick="claim(20,7)">CLAIM</button>
+<p>50 credits + 14 bonus</p><button onclick="claim(50,14)">CLAIM</button>
+<p>100 credits + 25 bonus</p><button onclick="claim(100,25)">CLAIM</button>
+</div>
+</section>
+<section id="admin" class="hidden">
+<div class="card"><h2>Super Admin</h2>
+<p>Demo admin panel</p>
+<input id="user" placeholder="Username">
+<input id="amount" type="number" placeholder="Credits to add or remove">
+<button onclick="adminChange()">UPDATE BALANCE</button>
+<p id="message"></p>
+</div>
+</section>
+</main>
+<script>
+let credits=10000;
+let used={};
+function update(){document.getElementById('balance').textContent=credits.toLocaleString('en-US')}
+function show(id){
+['home','bonus','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function claim(amount,bonus){
+let day=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Tirane'});
+let key=day+'-'+amount;
+if(used[key]){alert('This bonus was already claimed today');return}
+used[key]=true;credits+=bonus;update();alert('Bonus added: '+bonus);
+}
+function play(){
+alert('Game demo only. Game engine will be connected in the next development stage.');
+}
+function adminChange(){
+let amount=Number(document.getElementById('amount').value);
+if(!document.getElementById('user').value||!amount){alert('Enter username and amount');return}
+credits+=amount;update();
+document.getElementById('message').textContent='Demo balance updated.';
+}
+update();
+</script>
+</body>
+</html>
